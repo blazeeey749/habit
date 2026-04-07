@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build. Stack. Win. — Habits That Actually Stick</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2eb;
+    --lime: #c8f135;
+    --orange: #ff5e1f;
+    --mid: #1e1e1e;
+    --muted: #4a4a4a;
+    --serif-display: 'Bebas Neue', sans-serif;
+    --body: 'DM Sans', sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--body);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 14px; height: 14px;
+    background: var(--lime);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.08s ease, background 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor.big { transform: translate(-50%, -50%) scale(4); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 48px 48px 48px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+  }
+
+  .logo {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--lime);
+    text-transform: uppercase;
+  }
+
+  .hero-headline {
+    font-family: var(--serif-display);
+    font-size: clamp(72px, 9vw, 140px);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-headline .accent { color: var(--lime); }
+  .hero-headline .stroke {
+    -webkit-text-stroke: 2px var(--white);
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: #b0ac9f;
+    max-width: 380px;
+    margin-top: 24px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 40px;
+    background: var(--lime);
+    color: var(--black);
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 32px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: background 0.2s, color 0.2s;
+  }
+  .hero-cta:hover { background: var(--orange); color: var(--white); }
+  .hero-cta .arrow { font-size: 18px; }
+
+  .hero-stat {
+    display: flex;
+    gap: 40px;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid #2a2a2a;
+  }
+
+  .stat-item {}
+  .stat-num {
+    font-family: var(--serif-display);
+    font-size: 42px;
+    color: var(--lime);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: #666;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* Hero right: animated rings */
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .rings-container {
+    position: relative;
+    width: 420px;
+    height: 420px;
+  }
+
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid;
+    animation: spin linear infinite;
+  }
+  .ring:nth-child(1) { inset: 0; border-color: #ffffff10; animation-duration: 20s; }
+  .ring:nth-child(2) { inset: 40px; border-color: #c8f13520; animation-duration: 15s; animation-direction: reverse; }
+  .ring:nth-child(3) { inset: 80px; border-color: #ff5e1f15; animation-duration: 25s; }
+  .ring:nth-child(4) { inset: 120px; border-color: #c8f13530; animation-duration: 10s; animation-direction: reverse; }
+
+  .ring::after {
+    content: '';
+    position: absolute;
+    width: 8px; height: 8px;
+    background: var(--lime);
+    border-radius: 50%;
+    top: -4px; left: 50%;
+    transform: translateX(-50%);
+  }
+  .ring:nth-child(2)::after { background: var(--orange); }
+  .ring:nth-child(3)::after { background: var(--white); }
+  .ring:nth-child(4)::after { background: var(--lime); }
+
+  .rings-center {
+    position: absolute;
+    inset: 150px;
+    background: var(--lime);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif-display);
+    font-size: 52px;
+    color: var(--black);
+    line-height: 1;
+    text-align: center;
+    flex-direction: column;
+  }
+
+  .rings-center small {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    margin-top: 4px;
+    display: block;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap {
+    overflow: hidden;
+    background: var(--lime);
+    padding: 14px 0;
+    border-top: 1px solid var(--black);
+    border-bottom: 1px solid var(--black);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 18s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: var(--serif-display);
+    font-size: 22px;
+    color: var(--black);
+    padding: 0 32px;
+    flex-shrink: 0;
+    letter-spacing: 0.05em;
+  }
+  .marquee-dot {
+    color: var(--orange);
+    padding: 0;
+    flex-shrink: 0;
+    font-size: 22px;
+    line-height: 1;
+    align-self: center;
+  }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 120px 64px; }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--lime);
+  }
+
+  .section-title {
+    font-family: var(--serif-display);
+    font-size: clamp(48px, 6vw, 88px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+  }
+
+  /* ─── WHY SECTION ─── */
+  .why { background: var(--mid); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 64px;
+    align-items: start;
+  }
+
+  .why-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .why-card {
+    background: var(--black);
+    padding: 28px 32px;
+    border-left: 3px solid transparent;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .why-card:hover { border-left-color: var(--lime); transform: translateX(8px); }
+
+  .why-card-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--lime);
+    letter-spacing: 0.15em;
+    margin-bottom: 10px;
+  }
+  .why-card h3 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .why-card p {
+    font-size: 14px;
+    color: #888;
+    line-height: 1.7;
+  }
+
+  .why-quote {
+    position: sticky;
+    top: 80px;
+  }
+
+  .big-quote {
+    font-family: var(--serif-display);
+    font-size: clamp(64px, 7vw, 100px);
+    line-height: 0.92;
+    color: var(--lime);
+    margin-bottom: 24px;
+  }
+
+  .quote-attr {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #555;
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── HABITS LIST ─── */
+  .habits { background: var(--black); }
+
+  .habits-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    margin-bottom: 64px;
+  }
+
+  .habits-filter {
+    display: flex;
+    gap: 8px;
+  }
+  .filter-btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    padding: 8px 16px;
+    border: 1px solid #333;
+    background: transparent;
+    color: #666;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.15s;
+  }
+  .filter-btn.active, .filter-btn:hover { border-color: var(--lime); color: var(--lime); }
+
+  .habits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .habit-card {
+    background: var(--mid);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .habit-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--lime);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    z-index: 0;
+  }
+  .habit-card:hover::before { transform: scaleY(1); }
+  .habit-card:hover { color: var(--black); }
+  .habit-card:hover .habit-tag { background: var(--black); color: var(--lime); }
+  .habit-card:hover .habit-time { color: var(--black); }
+  .habit-card:hover .habit-desc { color: #333; }
+
+  .habit-card > * { position: relative; z-index: 1; }
+
+  .habit-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    background: #2a2a2a;
+    color: #888;
+    margin-bottom: 20px;
+    transition: all 0.2s;
+  }
+
+  .habit-icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .habit-name {
+    font-family: var(--serif-display);
+    font-size: 32px;
+    letter-spacing: 0.03em;
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+
+  .habit-desc {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.7;
+    transition: color 0.2s;
+  }
+
+  .habit-time {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--lime);
+    margin-top: 24px;
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── STREAK SECTION ─── */
+  .streak-section {
+    background: var(--lime);
+    color: var(--black);
+    padding: 100px 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .streak-section .section-label { color: var(--black); }
+  .streak-section .section-label::before { background: var(--black); }
+
+  .streak-section .section-title { color: var(--black); }
+
+  .streak-body {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.7;
+    margin-top: 24px;
+    max-width: 440px;
+    color: #2a2a2a;
+  }
+
+  .streak-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 40px;
+    background: var(--black);
+    color: var(--lime);
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 32px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: background 0.2s, color 0.2s;
+  }
+  .streak-cta:hover { background: var(--orange); color: var(--white); }
+
+  /* Calendar grid */
+  .habit-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+
+  .cal-day {
+    aspect-ratio: 1;
+    border-radius: 4px;
+    background: rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    transition: transform 0.15s;
+    cursor: pointer;
+  }
+  .cal-day.done { background: var(--black); color: var(--lime); }
+  .cal-day.today { background: var(--orange); color: var(--white); transform: scale(1.1); }
+  .cal-day:hover { transform: scale(1.15); }
+
+  .cal-day-label {
+    aspect-ratio: auto;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: rgba(0,0,0,0.4);
+    letter-spacing: 0.1em;
+    text-align: center;
+    padding-bottom: 4px;
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  .how { background: var(--black); }
+
+  .how-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+
+  .step {
+    padding: 40px 32px;
+    border-top: 3px solid #1e1e1e;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .step:hover { border-top-color: var(--lime); }
+
+  .step-num {
+    font-family: var(--serif-display);
+    font-size: 80px;
+    color: #1a1a1a;
+    line-height: 1;
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    transition: color 0.2s;
+    pointer-events: none;
+  }
+  .step:hover .step-num { color: #2a2a2a; }
+
+  .step-title {
+    font-family: var(--serif-display);
+    font-size: 28px;
+    letter-spacing: 0.03em;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .step p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials { background: var(--mid); padding: 120px 64px; }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+
+  .testi-card {
+    padding: 40px 36px;
+    background: var(--black);
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .testi-card:hover { border-bottom-color: var(--lime); }
+
+  .testi-quote {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #bbb;
+    margin-bottom: 28px;
+  }
+  .testi-quote em { color: var(--lime); font-style: normal; }
+
+  .testi-name {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #555;
+    text-transform: uppercase;
+  }
+
+  /* ─── CTA SECTION ─── */
+  .cta-section {
+    background: var(--black);
+    padding: 140px 64px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-bg-text {
+    position: absolute;
+    font-family: var(--serif-display);
+    font-size: 22vw;
+    color: #111;
+    white-space: nowrap;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    letter-spacing: -0.02em;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .cta-section .section-title {
+    font-size: clamp(56px, 8vw, 120px);
+    line-height: 0.9;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-section .section-title span { color: var(--lime); }
+
+  .cta-section p {
+    font-size: 18px;
+    color: #666;
+    margin-top: 24px;
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 1;
+    font-weight: 300;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--lime);
+    color: var(--black);
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 20px 48px;
+    position: relative;
+    z-index: 1;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+  }
+  .cta-btn:hover { background: var(--orange); color: var(--white); transform: scale(1.04); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--mid);
+    padding: 40px 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #1a1a1a;
+  }
+
+  footer .logo { color: var(--white); }
+  footer p { font-family: var(--mono); font-size: 11px; color: #444; letter-spacing: 0.08em; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* stagger */
+  .reveal:nth-child(2) { transition-delay: 0.1s; }
+  .reveal:nth-child(3) { transition-delay: 0.2s; }
+  .reveal:nth-child(4) { transition-delay: 0.3s; }
+  .reveal:nth-child(5) { transition-delay: 0.4s; }
+  .reveal:nth-child(6) { transition-delay: 0.5s; }
+
+  /* Page load */
+  .hero-left > * {
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.4s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .why-grid, .streak-section { grid-template-columns: 1fr; }
+    .habits-grid, .testi-grid { grid-template-columns: 1fr; }
+    .how-steps { grid-template-columns: 1fr 1fr; }
+    section { padding: 80px 32px; }
+    .habits-header { grid-template-columns: 1fr; gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- HERO -->
+<section class="hero" style="padding: 0;">
+  <div class="hero-left">
+    <div class="logo">Stack.Daily — Build Your Edge</div>
+
+    <div>
+      <h1 class="hero-headline">
+        <span class="stroke">BUILD</span><br>
+        BETTER<br>
+        <span class="accent">HABITS.</span>
+      </h1>
+      <p class="hero-sub">Small rituals, compounded daily. The science-backed system to stack routines that stick — and actually transform your life.</p>
+      <a href="#habits" class="hero-cta">Start Your Stack <span class="arrow">→</span></a>
+    </div>
+
+    <div class="hero-stat">
+      <div class="stat-item">
+        <div class="stat-num">66</div>
+        <div class="stat-label">Days to automate</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1%</div>
+        <div class="stat-label">Better per day</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">37×</div>
+        <div class="stat-label">Compound in a year</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="rings-container">
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="rings-center">
+        DAY<br>1
+        <small>START NOW</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Morning Wins</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Atomic Habits</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Compound Growth</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Routine Stack</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Discipline = Freedom</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Win the Morning</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Small Steps Big Life</span><span class="marquee-dot">✦</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Morning Wins</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Atomic Habits</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Compound Growth</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Routine Stack</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Discipline = Freedom</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Win the Morning</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Small Steps Big Life</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- WHY HABITS -->
+<section class="why">
+  <div class="section-label">The Science</div>
+  <div class="why-grid">
+    <div class="why-cards">
+      <div class="why-card reveal">
+        <div class="why-card-num">01 /</div>
+        <h3>Habits run on autopilot</h3>
+        <p>Up to 45% of your daily actions are habits. When you design them intentionally, you reclaim your mental energy for things that actually matter.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-card-num">02 /</div>
+        <h3>Stacking beats willpower</h3>
+        <p>Attaching a new habit to an existing one (habit stacking) is far more reliable than relying on motivation. The old habit becomes the trigger.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-card-num">03 /</div>
+        <h3>Identity drives behavior</h3>
+        <p>Every rep is a vote for the person you want to become. Change your identity first, and the actions follow naturally.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-card-num">04 /</div>
+        <h3>Environment beats motivation</h3>
+        <p>Design your space to make good habits obvious and bad ones invisible. The path of least resistance wins every time.</p>
+      </div>
+    </div>
+
+    <div class="why-quote reveal">
+      <div class="big-quote">"YOU DO NOT RISE TO THE LEVEL OF YOUR GOALS."</div>
+      <p class="hero-sub" style="margin-top:0">You fall to the level of your systems. Build the system. Trust the process.</p>
+      <p class="quote-attr">— James Clear, Atomic Habits</p>
+    </div>
+  </div>
+</section>
+
+<!-- HABITS -->
+<section class="habits" id="habits">
+  <div class="habits-header">
+    <div>
+      <div class="section-label">Your Stack</div>
+      <h2 class="section-title">PROVEN<br><span style="color:var(--lime)">HABITS</span></h2>
+    </div>
+    <div class="habits-filter">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Morning</button>
+      <button class="filter-btn">Focus</button>
+      <button class="filter-btn">Body</button>
+    </div>
+  </div>
+
+  <div class="habits-grid">
+    <div class="habit-card reveal">
+      <span class="habit-tag">Morning · Body</span>
+      <span class="habit-icon">🌊</span>
+      <div class="habit-name">Cold Shower</div>
+      <p class="habit-desc">Triggers norepinephrine, sharpens focus, and trains mental resilience. Start with 30 seconds of cold at the end of your normal shower.</p>
+      <div class="habit-time">⏱ 2 min · Every morning</div>
+    </div>
+
+    <div class="habit-card reveal">
+      <span class="habit-tag">Morning · Mind</span>
+      <span class="habit-icon">📓</span>
+      <div class="habit-name">Morning Pages</div>
+      <p class="habit-desc">Three pages of stream-of-consciousness writing before you look at your phone. Clears mental fog, sparks creativity, builds self-awareness.</p>
+      <div class="habit-time">⏱ 20 min · Daily</div>
+    </div>
+
+    <div class="habit-card reveal">
+      <span class="habit-tag">Focus · Mind</span>
+      <span class="habit-icon">⏳</span>
+      <div class="habit-name">Deep Work Block</div>
+      <p class="habit-desc">90 minutes of single-tasking on your most important work. No notifications. No multitasking. Your best output happens here.</p>
+      <div class="habit-time">⏱ 90 min · Weekdays</div>
+    </div>
+
+    <div class="habit-card reveal">
+      <span class="habit-tag">Body · Evening</span>
+      <span class="habit-icon">🏃</span>
+      <div class="habit-name">Daily Walk</div>
+      <p class="habit-desc">Non-negotiable. 30 minutes of walking drives creative thinking, regulates mood, and is one of the highest ROI health habits that exists.</p>
+      <div class="habit-time">⏱ 30 min · Daily</div>
+    </div>
+
+    <div class="habit-card reveal">
+      <span class="habit-tag">Evening · Mind</span>
+      <span class="habit-icon">📵</span>
+      <div class="habit-name">Phone Cutoff</div>
+      <p class="habit-desc">No screens 1 hour before bed. Your nervous system needs time to wind down. Replace with reading, stretching, or conversation.</p>
+      <div class="habit-time">⏱ 60 min · Nightly</div>
+    </div>
+
+    <div class="habit-card reveal">
+      <span class="habit-tag">Morning · Body</span>
+      <span class="habit-icon">💧</span>
+      <div class="habit-name">Hydrate First</div>
+      <p class="habit-desc">500ml of water the moment you wake up — before coffee, before your phone. You've been fasting for 8 hours. Your brain runs on hydration.</p>
+      <div class="habit-time">⏱ 1 min · Every morning</div>
+    </div>
+  </div>
+</section>
+
+<!-- STREAK SECTION -->
+<section class="streak-section">
+  <div>
+    <div class="section-label">Track It</div>
+    <h2 class="section-title">DON'T BREAK THE<br>CHAIN.</h2>
+    <p class="streak-body">The most powerful motivation is watching your streak grow. Each ✓ is proof of your identity. Missing once is an accident. Missing twice is the start of a new habit — a bad one.</p>
+    <a href="#" class="streak-cta">Track Your Streak →</a>
+  </div>
+
+  <div>
+    <div class="habit-calendar" id="calendar">
+      <!-- Day labels -->
+      <div class="cal-day-label">M</div>
+      <div class="cal-day-label">T</div>
+      <div class="cal-day-label">W</div>
+      <div class="cal-day-label">T</div>
+      <div class="cal-day-label">F</div>
+      <div class="cal-day-label">S</div>
+      <div class="cal-day-label">S</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="section-label">The System</div>
+  <h2 class="section-title">HOW TO<br><span style="color:var(--lime)">STACK</span></h2>
+  <div class="how-steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-title">Pick One</div>
+      <p>Start with a single anchor habit. Not five. One. The gateway habit that opens the rest of your day.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <div class="step-title">Attach It</div>
+      <p>Stack it onto something you already do: "After I pour my coffee, I will write for 10 minutes." This is the formula.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <div class="step-title">Track It</div>
+      <p>Mark the calendar. The visual streak is more motivating than any app notification. Keep it physical if you can.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <div class="step-title">Stack More</div>
+      <p>Once your anchor is solid (21+ days), add the next habit to the chain. Your routine builds itself.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-label">Real People</div>
+  <h2 class="section-title">THE<br><span style="color:var(--lime)">PROOF</span></h2>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <p class="testi-quote">"I started with just a cold shower every morning. That single habit gave me confidence that I could follow through on anything. Now I have a <em>full morning stack</em> and I've never felt more in control."</p>
+      <div class="testi-name">— Arjun M., Software Engineer · 84-day streak</div>
+    </div>
+    <div class="testi-card reveal">
+      <p class="testi-quote">"The stack concept changed everything. I attached journaling to my coffee ritual and it became effortless. <em>I haven't missed a day in 5 months.</em> My anxiety is basically gone."</p>
+      <div class="testi-name">— Priya K., Designer · 152-day streak</div>
+    </div>
+    <div class="testi-card reveal">
+      <p class="testi-quote">"I was skeptical about the 1% better idea until I ran the math. After one year of tiny daily improvements, I am <em>37x more capable</em> in areas I actually care about. This stuff is real."</p>
+      <div class="testi-name">— Marcus T., Entrepreneur · 301-day streak</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg-text">WIN</div>
+  <div class="section-label" style="justify-content:center; margin-bottom:32px;">Your Moment</div>
+  <h2 class="section-title">
+    START<br><span>TODAY.</span>
+  </h2>
+  <p>Not Monday. Not next month. The best time to build your first habit is right now.</p>
+  <a href="#habits" class="cta-btn">Build My Stack →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Stack.Daily</div>
+  <p>© 2026 · Built for people who want more from life</p>
+  <p>Habits · Routines · Systems</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, .habit-card, .why-card').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Build calendar
+  const cal = document.getElementById('calendar');
+  const totalDays = 35;
+  const streakDays = 22;
+  const today = 22;
+  for (let i = 1; i <= totalDays; i++) {
+    const d = document.createElement('div');
+    d.className = 'cal-day';
+    if (i === today) { d.classList.add('today'); d.textContent = '✓'; }
+    else if (i < today) { d.classList.add('done'); d.textContent = '✓'; }
+    else { d.textContent = i; }
+    cal.appendChild(d);
+  }
+
+  // Filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
